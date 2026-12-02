@@ -1,0 +1,28 @@
+{
+  "description": "Crazyflie 3D multi-waypoint path-following prototype (6 waypoints, mixed random/circle/figure-8 paths).",
+  "run": {
+    "run_name": "crazyflie_waypoints"
+  },
+  "env": {
+    "scene.num_envs": 4096,
+    "episode_length_s": 15.0,
+    "num_waypoints": 6,
+    "path_mode": "mixed",
+    "loop_path": true,
+    "waypoint_xy_range": [-2.0, 2.0],
+    "waypoint_z_range": [0.6, 2.0],
+    "waypoint_min_spacing": 0.85,
+    "waypoint_radius": 0.25,
+    "thrust_to_weight": 1.9,
+    "moment_scale": 0.01,
+    "progress_weight": 5.0,
+    "pos_shaping_weight": 1.5,
+    "waypoint_bonus": 15.0
+  },
+  "ppo": {
+    "max_iterations": 600,
+    "algorithm.learning_rate": 0.0005,
+    "algorithm.gamma": 0.99,
+    "algorithm.entropy_coef": 0.0
+  }
+}
